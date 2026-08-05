@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens — Jaraqui, Cozinha Amazônica
+  Cores em canais RGB para suportar os modificadores de opacidade do
+  Tailwind (ex.: text-paper/70, bg-forest/5).
+  Identidade dominada pelo verde-rio; papel quente para leitura;
+  urucum como único acento, usado com parcimônia.
+*/
+:root {
+  --color-river: 20 52 42;    /* #14342a — verde-rio (água de igapó) */
+  --color-forest: 46 93 70;   /* #2e5d46 — verde-folha */
+  --color-paper: 244 239 227; /* #f4efe3 — papel quente (leitura) */
+  --color-ink: 26 23 18;      /* #1a1712 — quase-preto quente (texto) */
+  --color-wood: 107 75 50;    /* #6b4b32 — marrom-madeira */
+  --color-urucum: 198 67 30;  /* #c6431e — acento (urucum) */
+  --color-line: 224 215 197;  /* #e0d7c5 — linhas e bordas */
+  --color-muted: 110 101 85;  /* #6e6555 — texto de apoio (contraste AA sobre papel) */
+}
+
+@layer base {
+  body {
+    background-color: rgb(var(--color-paper));
+    color: rgb(var(--color-ink));
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), serif;
+    font-weight: 500;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--color-urucum));
+    outline-offset: 2px;
+  }
+}
